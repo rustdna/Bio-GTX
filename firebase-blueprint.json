@@ -1,0 +1,123 @@
+{
+  "entities": {
+    "UserProgress": {
+      "title": "UserProgress",
+      "description": "Private syllabus completion progress and study preferences for an authenticated student, synced across devices.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Firebase Auth UID of the owning student.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "description": "Verified account email address.",
+          "maxLength": 320
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Student display name from Google profile.",
+          "maxLength": 120
+        },
+        "completedUnitIds": {
+          "type": "array",
+          "description": "List of completed syllabus unit, topic, and subtopic checkpoint IDs (max 2000)."
+        },
+        "completedPracticalIds": {
+          "type": "array",
+          "description": "List of completed lab practical item IDs (max 250)."
+        },
+        "selectedMePath": {
+          "type": "string",
+          "enum": ["research_plus_electives", "me_project"],
+          "description": "Selected Major Elective track."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when progress record was initialized."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of the latest progress sync."
+        }
+      },
+      "required": [
+        "uid",
+        "completedUnitIds",
+        "completedPracticalIds",
+        "selectedMePath",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "UnitNote": {
+      "title": "UnitNote",
+      "description": "Personal study notes and mastery confidence rating for a specific syllabus unit.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the note owner.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "unitId": {
+          "type": "string",
+          "description": "Syllabus unit identifier matching the document ID.",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "note": {
+          "type": "string",
+          "description": "Student markdown/plain-text study notes for this unit.",
+          "maxLength": 5000
+        },
+        "confidence": {
+          "type": "string",
+          "enum": ["unstarted", "reviewing", "mastered"],
+          "description": "Self-assessed mastery status for the unit."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when note was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when note was last updated."
+        }
+      },
+      "required": [
+        "ownerId",
+        "unitId",
+        "note",
+        "confidence",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": {
+        "$ref": "#/entities/UserProgress"
+      },
+      "description": "Stores each authenticated student's synced syllabus unit and practical completion arrays plus elective path."
+    },
+    "/users/{userId}/unitNotes/{unitId}": {
+      "schema": {
+        "$ref": "#/entities/UnitNote"
+      },
+      "description": "Stores personal study notes and mastery confidence ratings per syllabus unit for the owning student."
+    }
+  }
+}

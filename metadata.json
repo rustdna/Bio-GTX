@@ -1,0 +1,6 @@
+{
+  "name": "SNU Biotech Syllabus Matrix",
+  "description": "Sister Nivedita University B.Sc. Biotechnology interactive syllabus tracker, practicals checklist, clickable resource directory, and cross-device cloud sync.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
